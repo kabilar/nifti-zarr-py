@@ -492,29 +492,19 @@
 
 
 <h1 id="building-the-docs">Building the docs<a class="headerlink" href="#building-the-docs" title="Permanent link">&para;</a></h1>
-<p>This site is built with <a href="https://zensical.org">Zensical</a>, which reads the
-<code>mkdocs.yml</code> file at the root of the
-<a href="https://github.com/neuroscales/nifti-zarr-py">nifti-zarr-py</a> repository
-natively.</p>
+<p>The site is built with <a href="https://zensical.org">Zensical</a> from <code>mkdocs.yml</code>.</p>
 <h2 id="preview-locally">Preview locally<a class="headerlink" href="#preview-locally" title="Permanent link">&para;</a></h2>
-<p>Run these commands from the root of the repository; the build can't find
-the included READMEs from any other directory.</p>
-<p>The specification is included from the <code>nifti-zarr-schema</code> submodule, so
-check it out first:</p>
+<p>From the root of the repository, check out the specification submodule,
+install the dependencies (requires pip &gt;= 25.1) and start a live preview at
+<a href="http://localhost:8000">http://localhost:8000</a>:</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>pip<span class="w"> </span>install<span class="w"> </span>--group<span class="w"> </span>docs
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>zensical<span class="w"> </span>serve
 </code></pre></div>
-<p>Install the documentation dependencies (requires pip &gt;= 25.1):</p>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>--group<span class="w"> </span>docs
-</code></pre></div>
-<p>Start a live preview at <a href="http://localhost:8000">http://localhost:8000</a>:</p>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>zensical<span class="w"> </span>serve
-</code></pre></div>
-<p>To build the static site into <code>site/</code> instead, failing on any warning:</p>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>zensical<span class="w"> </span>build<span class="w"> </span>--strict
-</code></pre></div>
+<p>Run <code>zensical build --strict</code> instead to build the site into <code>site/</code>.</p>
 <h2 id="where-the-content-comes-from">Where the content comes from<a class="headerlink" href="#where-the-content-comes-from" title="Permanent link">&para;</a></h2>
-<p>Most pages are generated from existing files, so edit those rather than the
-files in <code>docs/</code>:</p>
+<p>These pages are included from other files, so edit the source rather than
+the file in <code>docs/</code>:</p>
 <table>
 <thead>
 <tr>
@@ -524,12 +514,8 @@ files in <code>docs/</code>:</p>
 </thead>
 <tbody>
 <tr>
-<td>Welcome</td>
-<td><code>docs/index.md</code></td>
-</tr>
-<tr>
 <td>Specification overview</td>
-<td><code>nifti-zarr-schema/README.md</code> (<a href="https://github.com/neuroscales/nifti-zarr">neuroscales/nifti-zarr</a>)</td>
+<td><code>nifti-zarr-schema/README.md</code></td>
 </tr>
 <tr>
 <td>NIfTI header in JSON form</td>
@@ -543,26 +529,16 @@ files in <code>docs/</code>:</p>
 <td>Python API docs</td>
 <td>Docstrings in the <code>niizarr</code> package</td>
 </tr>
-<tr>
-<td>Building the docs</td>
-<td><code>docs/building-the-docs.md</code></td>
-</tr>
 </tbody>
 </table>
-<p>The specification and the schema come from the
+<p><code>nifti-zarr-schema</code> is a submodule pointing to the
 <a href="https://github.com/neuroscales/nifti-zarr">neuroscales/nifti-zarr</a>
-repository, which is included here as the <code>nifti-zarr-schema</code> submodule.</p>
-<p>The READMEs and the schema are included with the
-<a href="https://facelessuser.github.io/pymdown-extensions/extensions/snippets/"><code>pymdownx.snippets</code></a>
-extension, so they stay the single source of truth.</p>
+repository.</p>
 <h2 id="publishing">Publishing<a class="headerlink" href="#publishing" title="Permanent link">&para;</a></h2>
-<p>The <code>Docs</code> GitHub Actions workflow (<code>.github/workflows/docs.yml</code>) builds the
-site and checks its internal links and anchors with
-<a href="https://lychee.cli.rs">lychee</a> on every pull request, and publishes it to
-GitHub Pages at <a href="https://nifti-zarr.lincbrain.org">https://nifti-zarr.lincbrain.org</a> on every push to <code>main</code>.</p>
-<p>Only the upstream repository,
-<a href="https://github.com/neuroscales/nifti-zarr-py">neuroscales/nifti-zarr-py</a>,
-publishes the site. Forks and pull requests only build it.</p>
+<p>The <code>Docs</code> workflow (<code>.github/workflows/docs.yml</code>) builds the site and
+checks its internal links on every pull request. On pushes to <code>main</code> of
+neuroscales/nifti-zarr-py, it also publishes the site to
+<a href="https://nifti-zarr.lincbrain.org">https://nifti-zarr.lincbrain.org</a>.</p>
 
 
 
