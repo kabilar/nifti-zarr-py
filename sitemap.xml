@@ -4,18 +4,18 @@
         <loc>https://kabilar.github.io/nifti-zarr-py/</loc>
       </url>
       <url>
-        <loc>https://kabilar.github.io/nifti-zarr-py/api/</loc>
-      </url>
-      <url>
         <loc>https://kabilar.github.io/nifti-zarr-py/building-the-docs/</loc>
       </url>
       <url>
         <loc>https://kabilar.github.io/nifti-zarr-py/python-package/</loc>
       </url>
       <url>
-        <loc>https://kabilar.github.io/nifti-zarr-py/schema/</loc>
+        <loc>https://kabilar.github.io/nifti-zarr-py/python-package/api/</loc>
       </url>
       <url>
         <loc>https://kabilar.github.io/nifti-zarr-py/specification/</loc>
+      </url>
+      <url>
+        <loc>https://kabilar.github.io/nifti-zarr-py/specification/schema/</loc>
       </url>
 </urlset>
