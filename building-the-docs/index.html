@@ -555,8 +555,9 @@ repository, which is included here as the <code>nifti-zarr-schema</code> submodu
 extension, so they stay the single source of truth.</p>
 <h2 id="publishing">Publishing<a class="headerlink" href="#publishing" title="Permanent link">&para;</a></h2>
 <p>The <code>Docs</code> GitHub Actions workflow (<code>.github/workflows/docs.yml</code>) builds the
-site on every pull request, and publishes it to GitHub Pages at
-<a href="https://nifti-zarr.lincbrain.org">https://nifti-zarr.lincbrain.org</a> on every push to <code>main</code>.</p>
+site and checks its internal links and anchors with
+<a href="https://lychee.cli.rs">lychee</a> on every pull request, and publishes it to
+GitHub Pages at <a href="https://nifti-zarr.lincbrain.org">https://nifti-zarr.lincbrain.org</a> on every push to <code>main</code>.</p>
 <p>Only the upstream repository,
 <a href="https://github.com/neuroscales/nifti-zarr-py">neuroscales/nifti-zarr-py</a>,
 publishes the site. Forks and pull requests only build it.</p>
