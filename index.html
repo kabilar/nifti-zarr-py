@@ -544,7 +544,7 @@ schema for the JSON version of the header is on the
 <p>Convert a NIfTI file to NIfTI-Zarr from the command line:</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>nii2zarr<span class="w"> </span>mri.nii.gz<span class="w"> </span>mri.nii.zarr
 </code></pre></div>
-<p>Or from Python, and load a NIfTI-Zarr back as a <code>nibabel</code> image:</p>
+<p>Or convert from Python, and load a NIfTI-Zarr back as a <code>nibabel</code> image:</p>
 <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">niizarr</span><span class="w"> </span><span class="kn">import</span> <span class="n">nii2zarr</span><span class="p">,</span> <span class="n">zarr2nii</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">nii2zarr</span><span class="p">(</span><span class="s2">"mri.nii.gz"</span><span class="p">,</span> <span class="s2">"mri.nii.zarr"</span><span class="p">)</span>
