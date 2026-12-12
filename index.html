@@ -301,10 +301,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#installation" class="md-nav__link">
+  <a href="#why-nifti-zarr" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Installation
+        Why NIfTI-Zarr
       </span>
     </span>
   </a>
@@ -312,10 +312,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#python-api" class="md-nav__link">
+  <a href="#design-principles" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Python API
+        Design principles
       </span>
     </span>
   </a>
@@ -323,10 +323,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#command-line-interface" class="md-nav__link">
+  <a href="#quick-start" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Command Line Interface
+        Quick start
       </span>
     </span>
   </a>
@@ -334,10 +334,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#citation" class="md-nav__link">
+  <a href="#implementations" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Citation
+        Implementations
       </span>
     </span>
   </a>
@@ -392,7 +392,33 @@
   <span class="md-ellipsis">
     
   
-  JSON schema
+  NIfTI header in JSON form
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./python-package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Python package
 
     
   </span>
@@ -476,104 +502,64 @@
   
 
 
-<p><a href="https://pypi.python.org/pypi/nifti-zarr/"><img alt="PyPI" src="https://badge.fury.io/py/nifti-zarr.svg" /></a>
-<a href="https://doi.org/10.5281/zenodo.16575942"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.16575942.svg" /></a></p>
-<h1 id="nifti-zarr-py-implementation-of-the-nifti-zarr-specification-in-python">nifti-zarr-py: Implementation of the NIfTI-Zarr specification in Python<a class="headerlink" href="#nifti-zarr-py-implementation-of-the-nifti-zarr-specification-in-python" title="Permanent link">&para;</a></h1>
-<h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
-<div class="language-shell highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>nifti-zarr
+<h1 id="nifti-zarr">NIfTI-Zarr<a class="headerlink" href="#nifti-zarr" title="Permanent link">&para;</a></h1>
+<p>NIfTI-Zarr (<code>.nii.zarr</code>) is a format for storing neuroimaging data in the
+cloud. It stores a NIfTI image as an
+<a href="https://ngff.openmicroscopy.org">OME-Zarr</a> multi-resolution image, and keeps
+the original NIfTI header alongside it, so the data can be streamed, viewed
+and processed at any scale without losing the NIfTI metadata that
+neuroimaging tools rely on.</p>
+<h2 id="why-nifti-zarr">Why NIfTI-Zarr<a class="headerlink" href="#why-nifti-zarr" title="Permanent link">&para;</a></h2>
+<p>Classic neuroimaging files such as <code>.nii.gz</code> store the whole image as one
+contiguous array in a single file. At large scales this means that they:</p>
+<ul>
+<li>store only one resolution, so there is no quick low-resolution overview;</li>
+<li>can't be read efficiently in parallel chunks;</li>
+<li>don't compress 3D image data efficiently.</li>
+</ul>
+<p><a href="https://zarr.readthedocs.io">Zarr</a> and OME-Zarr solve these problems with
+chunked, compressed, multi-resolution storage, but OME-Zarr can't yet express
+the affine transforms and intensity scaling that NIfTI images carry.
+NIfTI-Zarr adds that NIfTI layer on top of OME-Zarr, in the simplest way
+possible.</p>
+<h2 id="design-principles">Design principles<a class="headerlink" href="#design-principles" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>OME-Zarr compliant:</strong> every <code>.nii.zarr</code> file is a valid OME-Zarr image, so
+  OME-Zarr viewers can display it.</li>
+<li><strong>OME-Zarr minimal:</strong> it uses only the OME-Zarr metadata needed to describe
+  multi-resolution neuroimaging data.</li>
+<li><strong>NIfTI compliant:</strong> the binary NIfTI header is stored unchanged in a
+  <code>nifti</code> Zarr array, with an optional JSON version for readability.</li>
+<li><strong>NIfTI priority:</strong> where the NIfTI header and the OME-Zarr metadata
+  disagree, the NIfTI header wins.</li>
+</ul>
+<p>The full rules are in the <a href="specification/">specification</a>, and the schema
+for the JSON version of the header is on the
+<a href="schema/">NIfTI header in JSON form</a> page.</p>
+<h2 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
+<p>Install the Python package:</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>nifti-zarr
 </code></pre></div>
-<h2 id="python-api">Python API<a class="headerlink" href="#python-api" title="Permanent link">&para;</a></h2>
-<p>Convert a nifti file to a nifti-zarr storage.</p>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">niizarr</span><span class="w"> </span><span class="kn">import</span> <span class="n">nii2zarr</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">nii2zarr</span><span class="p">(</span><span class="s2">"path/to/nifti.nii.gz"</span><span class="p">,</span> <span class="s2">"s3://path/to/bucket"</span><span class="p">)</span>
+<p>Convert a NIfTI file to NIfTI-Zarr from the command line:</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>nii2zarr<span class="w"> </span>mri.nii.gz<span class="w"> </span>mri.nii.zarr
 </code></pre></div>
-<p>Convert a nifti-zarr storage to a nifti file.
-The pyramid level can be selected with <code>level=L</code>, where 0 is the base/finest level.</p>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">niizarr</span><span class="w"> </span><span class="kn">import</span> <span class="n">zarr2nii</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">zarr2nii</span><span class="p">(</span><span class="s2">"s3://path/to/bucket"</span><span class="p">,</span> <span class="s2">"path/to/nifti.nii.gz"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<p>Or from Python, and load a NIfTI-Zarr back as a <code>nibabel</code> image:</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">niizarr</span><span class="w"> </span><span class="kn">import</span> <span class="n">nii2zarr</span><span class="p">,</span> <span class="n">zarr2nii</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">nii2zarr</span><span class="p">(</span><span class="s2">"mri.nii.gz"</span><span class="p">,</span> <span class="s2">"mri.nii.zarr"</span><span class="p">)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">img</span> <span class="o">=</span> <span class="n">zarr2nii</span><span class="p">(</span><span class="s2">"mri.nii.zarr"</span><span class="p">)</span>
 </code></pre></div>
-<p>Load a nifti-zarr into a <code>nibabel.Nifti1Image</code> object.</p>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">niizarr</span><span class="w"> </span><span class="kn">import</span> <span class="n">zarr2nii</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">nivol</span> <span class="o">=</span> <span class="n">zarr2nii</span><span class="p">(</span><span class="s2">"s3://path/to/bucket"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-</code></pre></div>
-<h2 id="command-line-interface">Command Line Interface<a class="headerlink" href="#command-line-interface" title="Permanent link">&para;</a></h2>
-<h3 id="nifti-to-nifti-zarr">NIfTI to NIfTI-Zarr<a class="headerlink" href="#nifti-to-nifti-zarr" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>usage: nii2zarr [-h]
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>                [--chunk CHUNK]
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>                [--unchunk-channels]
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>                [--unchunk-time]
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>                [--shard SHARD]
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>                [--unshard-channels]
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>                [--unshard-time]
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>                [--levels LEVELS]
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>                [--method {gaussian,laplacian}]
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>                [--fill FILL]
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>                [--compressor {blosc,zlib}]
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>                [--label]
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>                [--no-label]
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>                [--no-time]
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>                [--no-pyramid-axis {x,y,z}]
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>                [--ome-version {auto,0.5,0.6}]
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>                [--validate]
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>                input [output]
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>Convert nifti to nifti-zarr.
-<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>
-<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>positional arguments:
-<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>  input                         Input nifti file.
-<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>  output                        Output zarr directory.
-<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>                                When not specified, write to input directory.
-<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>
-<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>optional arguments:
-<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>  -h, --help                    Show this help message and exit.
-<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a>  --chunk CHUNK                 Spatial chunk size.
-<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>  --unchunk-channels            Save all chanels in a single chunk.
-<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a>                                Unchunk if you want to display all channels
-<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a>                                as a single RGB layer in neuroglancer.
-<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a>                                Chunked by default, unless datatype is RGB.
-<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a>  --unchunk-time                Save all timepoints in a single chunk.
-<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a>                                Unchunk if you want to display all timepoints
-<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a>                                as a single RGB layer in neuroglancer.
-<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a>                                Chunked by default.
-<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a>  --shard SHARD                 Spatial shard size.
-<a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a>  --unshard-channels            Save all channels in a single shard.
-<a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a>  --unshard-time                Save all timepoints in a single shard.
-<a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a>  --levels LEVELS               Number of levels in the pyramid.
-<a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a>                                If -1 (default), use as many levels as possible.
-<a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a>  --method {gaussian,laplacian} Pyramid method.
-<a id="__codelineno-4-44" name="__codelineno-4-44" href="#__codelineno-4-44"></a>  --fill FILL                   Missing value.
-<a id="__codelineno-4-45" name="__codelineno-4-45" href="#__codelineno-4-45"></a>  --compressor {blosc,zlib}     Compressor.
-<a id="__codelineno-4-46" name="__codelineno-4-46" href="#__codelineno-4-46"></a>  --label                       Segmentation volume.
-<a id="__codelineno-4-47" name="__codelineno-4-47" href="#__codelineno-4-47"></a>  --no-label                    Not a segmentation volume.
-<a id="__codelineno-4-48" name="__codelineno-4-48" href="#__codelineno-4-48"></a>  --no-time                     No time dimension.
-<a id="__codelineno-4-49" name="__codelineno-4-49" href="#__codelineno-4-49"></a>  --no-pyramid-axis {x,y,z}     Thick slice axis that should not be downsampled.
-<a id="__codelineno-4-50" name="__codelineno-4-50" href="#__codelineno-4-50"></a>  --ome-version {auto,0.5,0.6}  OME-Zarr specification version.
-<a id="__codelineno-4-51" name="__codelineno-4-51" href="#__codelineno-4-51"></a>                                Default "auto" (currently "0.6"). Writing 0.5
-<a id="__codelineno-4-52" name="__codelineno-4-52" href="#__codelineno-4-52"></a>                                will be deprecated in a future release.
-<a id="__codelineno-4-53" name="__codelineno-4-53" href="#__codelineno-4-53"></a>  --validate                    Validate the Zarr with the `ome-zarr-models` package.
-</code></pre></div>
-<p>Output is always Zarr v3. With OME-Zarr 0.6, the NIfTI qform/sform spaces
-are also described as the coordinate systems <code>nifti:qform</code> / <code>nifti:sform</code>,
-each with an affine transform from the <code>intrinsic</code> (scaled voxel) system.</p>
-<h3 id="nifti-zarr-to-nifti">NIfTI-Zarr to NIfTI<a class="headerlink" href="#nifti-zarr-to-nifti" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>usage: zarr2nii [-h] [--level LEVEL] input [output]
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>Convert nifti-zarr to nifti. Reads Zarr v2 and v3, and OME-Zarr 0.4-0.6.
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>positional arguments:
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>  input          Input zarr directory
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>  output         Output nifti file.
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>                 When not provided, write to the same directory as input
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>optional arguments:
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>  -h, --help     Show this help message and exit.
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>  --level LEVEL  Pyramid level to extract (default: 0 = finest).
-</code></pre></div>
-<h2 id="citation">Citation<a class="headerlink" href="#citation" title="Permanent link">&para;</a></h2>
-<p>If your project utilizes the <code>nifti-zarr-py</code> package, please cite the following DOI:</p>
-<p><a href="https://doi.org/10.5281/zenodo.16575942">
-  <img src="https://zenodo.org/badge/DOI/10.5281/zenodo.16575942.svg" alt="zenodo">
-</a></p>
+<p>See the <a href="python-package/">Python package</a> page for all options, and the
+<a href="api/">API reference</a> for every function.</p>
+<h2 id="implementations">Implementations<a class="headerlink" href="#implementations" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Python:</strong> <a href="https://github.com/neuroscales/nifti-zarr-py">nifti-zarr-py</a>,
+  documented on this site.</li>
+<li><strong>Julia:</strong> <a href="https://github.com/neuroscales/NIfTIZarr.jl">NIfTIZarr.jl</a>.</li>
+<li><strong>Neuroglancer:</strong> <a href="https://github.com/neuroscales/ngtools">ngtools</a>
+  displays NIfTI-Zarr files with the correct orientation in
+  <a href="https://github.com/google/neuroglancer">neuroglancer</a>.</li>
+</ul>
 
 
 
